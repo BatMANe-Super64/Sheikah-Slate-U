@@ -85,7 +85,7 @@ Both bomb detonation flashes use a sustained 650 ms envelope with an immediate f
 
 ### Optional Slate Pro HUD
 Enjoy a less cluttered TV while keeping the live interactive map on the GamePad. Enable **Slate Pro HUD (game HUD:PRO)** in Aroma and leave the game's own HUD setting on **Normal**. The plugin hides selected native HUD elements without disabling the underlying map and sensor logic.
-- The TV minimap and its compass decoration are suppressed in Slate Pro HUD mode while the native map source remains live on the GamePad.
+- The TV minimap is suppressed in Slate Pro HUD mode while the native map source remains live on the GamePad.
 - Sensor and rune feedback continue on the Slate.
 - The option can be toggled in Aroma without changing the game's own HUD settings.
 
@@ -152,7 +152,6 @@ This is a standalone plugin; Quick Resolution is not required. The two plugins c
 
 **To enable Pro Mode HUD, do not use the in-game HUD setting.** Instead, enable it through the Sheikah Slate U Aroma plugin configuration menu. Leave the game's HUD setting on Normal.
 
-- The live map remains north-up. A temporary viewpoint-relative compass while holding R is planned for a future update.
 - Dedicated Divine Beast map behaviour is not yet fully tested.
 - The game may decline travel or equipment actions when its native restrictions apply.
 - Visual transitions may vary with game state; unsupported layouts fall back to safer native behaviour.
