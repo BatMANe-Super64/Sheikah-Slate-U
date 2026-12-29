@@ -9,7 +9,7 @@ With Sheikah Effects.
 
 Sheikah Slate U transforms the Wii U GamePad into the responsive, interactive piece of Sheikah technology that the gamepad was always meant to be. Navigate the world, manage equipment and use the Slate's abilities with a second screen that adapts naturally to gameplay.
 
-[Download Sheikah Slate U — v0.1.23](https://github.com/BatMANe-Super64/-QuickResolution/actions/runs/52436128682)
+[Download Sheikah Slate U — v0.1](https://github.com/BatMANe-Super64/Sheikah-Slate-U/releases/tag/v0.1)
 
 ## Features
 
