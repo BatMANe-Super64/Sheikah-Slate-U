@@ -52,6 +52,11 @@ Sheikah Slate U transforms the Wii U GamePad into a responsive, interactive comp
 - Touch locations to move the native map selection.
 - Touch-based map positioning works through the native map interface, making the full-screen map feel like a continuation of the live Slate map.
 
+### Dual input — touchscreen and native controls
+- Both the fullscreen world map and inventory support touch interaction **alongside the original physical controls**.
+- Native buttons, D-pad and analogue sticks remain available for map navigation, inventory selection and ordinary menu actions.
+- Switch naturally between touch and physical input without changing modes or disabling either input method.
+
 ### A responsive Slate
 - Blue sensor pulses follow the native sensor's activity.
 - Rune-specific colour feedback for Magnesis, Stasis, Cryonis and both Remote Bombs.
@@ -119,7 +124,7 @@ The plugin is disabled on first use and remembers your enabled and Pro HUD prefe
 | Tap supported equipment | Equip the selected item |
 | **B** | Return from the native menu |
 
-All normal in-game controls and native manual inventory choices remain available.
+All normal in-game controls and native manual inventory choices remain available. The fullscreen map and inventory retain native button and joystick navigation alongside touchscreen interaction.
 
 ## How it works
 
