@@ -144,7 +144,7 @@ The enhanced map target has a higher raster workload than the original 192×192 
 - Designed for the Wii U v208 game update; native signature checks protect unsupported executable layouts.
 - Real-hardware tested throughout development. Other regions, languages and every dungeon state have not all been individually verified.
 - One-tap equipment currently verifies the native English Equip option. Other languages are not guaranteed.
-- Final release-candidate regression testing is in progress.
+- **v0.1.22 release-candidate regression testing: PASS on real Wii U hardware.** All implemented features passed the final hardware test.
 
 This is a standalone plugin; Quick Resolution is not required. The two plugins can complement each other.
 
