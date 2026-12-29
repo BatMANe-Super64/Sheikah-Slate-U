@@ -9,7 +9,7 @@ With Sheikah Effects.
 
 Sheikah Slate U transforms the Wii U GamePad into a responsive, interactive companion to the adventure. Navigate the world, manage equipment and use the Slate's abilities with a second screen that adapts naturally to gameplay.
 
-[Download Sheikah Slate U — v0.1.22](https://github.com/BatMANe-Super64/-QuickResolution/actions/runs/52433192199)
+[Download Sheikah Slate U — v0.1.23](https://github.com/BatMANe-Super64/-QuickResolution/actions/runs/52436128682)
 
 ## Features
 
@@ -90,7 +90,7 @@ Enjoy a less cluttered TV while keeping the live interactive map on the GamePad.
 - The option can be toggled in Aroma without changing the game's own HUD settings.
 
 ### Aroma integration
-- Enable or disable Sheikah Slate U directly from the Aroma configuration menu.
+- Enable or disable Sheikah Slate U exclusively through the Aroma plugin configuration menu.
 - Automatic activation at title launch once enabled, including supported early loading transitions.
 - Persistent enable and Slate Pro HUD preferences across launches.
 - Initial “Sheikah Slate U : active” notification; diagnostic recording and SD trace writers are removed.
@@ -118,7 +118,6 @@ The plugin is disabled on first use and remembers your enabled and Pro HUD prefe
 | Physical **+** | Open touchscreen inventory |
 | Tap supported equipment | Equip the selected item |
 | **B** | Return from the native menu |
-| **TV + Y** | Temporarily toggle Slate for the current session |
 
 All normal in-game controls and native manual inventory choices remain available.
 
@@ -144,7 +143,8 @@ The enhanced map target has a higher raster workload than the original 192×192 
 - Designed for the Wii U v208 game update; native signature checks protect unsupported executable layouts.
 - Real-hardware tested throughout development. Other regions, languages and every dungeon state have not all been individually verified.
 - One-tap equipment currently verifies the native English Equip option. Other languages are not guaranteed.
-- **v0.1.22 release-candidate regression testing: PASS on real Wii U hardware.** All implemented features passed the final hardware test.
+- **v0.1.22 regression testing: PASS on real Wii U hardware.** All implemented features passed the final hardware test.
+- v0.1.23 removes the temporary in-game activation shortcut; the saved Aroma setting exclusively controls activation.
 
 This is a standalone plugin; Quick Resolution is not required. The two plugins can complement each other.
 
