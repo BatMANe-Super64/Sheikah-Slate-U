@@ -19,12 +19,22 @@ Sheikah Slate U transforms the Wii U GamePad into a responsive, interactive comp
 - Touch-controlled zoom, interactive landmarks and destination selection.
 - Retains the last outdoor map inside mapless shrines so you always know where you entered.
 - Returns to the live map automatically after leaving interiors or menus.
+- Live player position and heading indicator on the north-up map.
+- Native terrain contours, roads, water, landmarks and elevation detail for genuinely useful navigation.
+- GamePad map zoom follows the native minimap, with adjacent-level changes and no unwanted jump to the widest view.
+- Touch **+ / −** controls change zoom directly on the GamePad.
+- Native map-marker identities drive location selection, including shrines, towers, villages and stables where supported.
+- Gentle ambient breathing animation inherited from the original native GamePad presentation.
 
 ### Touchscreen fast travel
 - Tap an eligible travel destination directly on the GamePad map.
 - Press **A** to travel or **B** to cancel.
 - The native travel confirmation interface is suppressed during Slate-initiated travel, keeping the TV focused on gameplay.
 - The game still enforces its own travel eligibility and restrictions.
+- A single confirmation on the GamePad completes the warp without a second on-TV confirmation.
+- Touch empty terrain to clear the selected destination, just like pressing **B**.
+- Native travel confirmation artwork and selection highlights are suppressed for Slate travel, rather than obscuring the adventure.
+- Selecting a new destination after cancellation remains possible.
 
 ### Touchscreen inventory
 - Open the inventory with **+** and interact with it directly on the GamePad.
@@ -32,11 +42,15 @@ Sheikah Slate U transforms the Wii U GamePad into a responsive, interactive comp
 - Native action verification is retained; the intervening Equip dialogue is visually suppressed for automatic equipment.
 - Ordinary controller-operated inventory menus remain available.
 - Press **B** to return to gameplay.
+- Inventory screens are mirrored to the GamePad while the original TV inventory and live Link equipment preview remain available.
+- Tap an inventory slot to select the item directly, without navigating the grid with the D-pad.
+- One-tap equipment covers weapons, bows, arrows, shields and armour; tapping already equipped gear is not an automatic unequip action.
 
 ### Interactive fullscreen map
 - Open the world map with **−** on the GamePad.
 - The map opens at its closest zoom level, extending the live map experience.
 - Touch locations to move the native map selection.
+- Touch-based map positioning works through the native map interface, making the full-screen map feel like a continuation of the live Slate map.
 
 ### A responsive Slate
 - Blue sensor pulses follow the native sensor's activity.
@@ -45,8 +59,41 @@ Sheikah Slate U transforms the Wii U GamePad into a responsive, interactive comp
 - Activating the Camera rune mirrors the live view to the GamePad for photography.
 - Loading screens are mirrored during supported transitions, with the live map returning automatically.
 
+### Cinematic loading and scene transitions
+- **Mirrored loading screens on the GamePad**, including initial save loading and fast travel, during supported native loading sequences.
+- Loading presentation transitions back to the live map as gameplay resumes, rather than leaving the TV mirror on the GamePad.
+- Shrine entry and exit preserve navigation context with the last outdoor map when no live interior map is available.
+- The original “Touch here to play on the GamePad” screen is replaced by the Slate experience when the plugin is active.
+- Native touchscreen switching to GamePad-only gameplay is suppressed, while touchscreen map and inventory interaction remain available.
+
+### Sheikah Sensor
+- Blue map pulses respond to the native sensor activity with timing tuned on real hardware to the audible sensor beeps.
+- The pulse rate adapts to the sensor's activity, helping the player narrow down tracked targets.
+- When detection stops, the Slate returns to its ordinary dark breathing animation.
+
+### Sheikah Effects — Rune feedback
+| Rune | GamePad response |
+| --- | --- |
+| Round Remote Bomb | Blue pulsing while held; immediate blue flash on detonation |
+| Square Remote Bomb | Blue pulsing while held; immediate blue flash on detonation |
+| Magnesis | Magenta pulsing during supported use |
+| Stasis | Golden-yellow pulsing during supported use |
+| Cryonis | Cyan pulsing during supported use |
+| Camera | Live camera view mirrored to the GamePad while active |
+
+Both bomb detonation flashes use a sustained 650 ms envelope with an immediate full-strength blue impact and smooth fade.
+
 ### Optional Slate Pro HUD
 Enjoy a less cluttered TV while keeping the live interactive map on the GamePad. Enable **Slate Pro HUD (game HUD:PRO)** in Aroma and leave the game's own HUD setting on **Normal**. The plugin hides selected native HUD elements without disabling the underlying map and sensor logic.
+- The TV minimap and its compass decoration are suppressed in Slate Pro HUD mode while the native map source remains live on the GamePad.
+- Sensor and rune feedback continue on the Slate.
+- The option can be toggled in Aroma without changing the game's own HUD settings.
+
+### Aroma integration
+- Enable or disable Sheikah Slate U directly from the Aroma configuration menu.
+- Automatic activation at title launch once enabled, including supported early loading transitions.
+- Persistent enable and Slate Pro HUD preferences across launches.
+- Initial “Sheikah Slate U : active” notification; diagnostic recording and SD trace writers are removed.
 
 ## Installation
 
@@ -85,6 +132,9 @@ Sheikah Slate U builds on the game's existing native UI and rendering pipeline. 
 - Fixed enhanced map target with native cache handoff reuse where possible.
 - Native equipment and travel validation, rather than direct save-data or inventory modifications.
 - No diagnostic SD log output or trace-recording shortcuts in the release build.
+- Reuses native menu and loading scan presentation with existing game-owned input handling.
+- Fixed map resolution avoids reallocations and render-target changes during ordinary zooming.
+- Real-hardware testing reported no noticeable gameplay slowdown in normal live-map use.
 
 The enhanced map target has a higher raster workload than the original 192×192 map, and zoom-control artwork uses a small amount of existing-pipeline drawing. The aim is a smooth, low-overhead experience, not a claim that all rendering is free.
 
@@ -100,7 +150,7 @@ This is a standalone plugin; Quick Resolution is not required. The two plugins c
 
 ## Known limitations
 
-**To enable PRo MODE HUD ** don't you the in game settings. Instead enable through the Sheikah Slate U aroma plugins config Menu. 
+**To enable Pro Mode HUD, do not use the in-game HUD setting.** Instead, enable it through the Sheikah Slate U Aroma plugin configuration menu. Leave the game's HUD setting on Normal.
 
 - The live map remains north-up. A temporary viewpoint-relative compass while holding R is planned for a future update.
 - Dedicated Divine Beast map behaviour is not yet fully tested.
