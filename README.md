@@ -167,6 +167,8 @@ Developed by **Super64**.
 
 Built using the Wii U homebrew ecosystem, Aroma, WUPS, WUT and FunctionPatcher, with research informed by the Wii U GUI documentation in [Cemu graphic packs](https://github.com/cemu-project/cemu_graphic_packs) and [WiiXLaunch BOTW](https://github.com/BladesawStudios/wiixlaunch-botw).
 
+Special thanks to the [ZeldaRET Breath of the Wild decompilation project](https://github.com/zeldaret/botw) and its contributors for their invaluable reverse-engineering research.
+
 **License:** GPL-3.0.
 
 Sheikah Slate U is an independent homebrew project. It is not affiliated with, endorsed by, or distributed by Nintendo. No game files are included.
