@@ -1,10 +1,11 @@
 # Sheikah Slate U
 
-**The Definitive Dual-Screen Experience for Breath of the Wild.**
+**The Definitive Remastered Dual-Screen Experience for Breath of the Wild.**
 
 *An unofficial Wii U Aroma plugin by Super64.*
 
-The TV is Hyrule. The GamePad is your Sheikah Slate.
+With Hyrule on the TV, the GamePad becomes Sheikah Slate.
+With Sheikah Effects.
 
 Sheikah Slate U transforms the Wii U GamePad into a responsive, interactive companion to the adventure. Navigate the world, manage equipment and use the Slate's abilities with a second screen that adapts naturally to gameplay.
 
