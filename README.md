@@ -1,6 +1,6 @@
 # Sheikah Slate U
 
-**The Definitive Remastered Dual-Screen Experience for Breath of the Wild.**
+**Dual-Screen Experience for Breath of the Wild.**
 
 *An unofficial Wii U Aroma plugin by Super64.*
 
