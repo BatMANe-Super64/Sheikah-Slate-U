@@ -9,13 +9,17 @@ With Sheikah Effects.
 
 Sheikah Slate U transforms the Wii U GamePad into the responsive, interactive piece of Sheikah technology that the gamepad was always meant to be. Navigate the world, manage equipment and use the Slate's abilities with a second screen that adapts naturally to gameplay.
 
-[Download Sheikah Slate U — v0.1](https://github.com/BatMANe-Super64/Sheikah-Slate-U/releases/tag/v0.1)
+[Download Sheikah Slate U — latest release](https://github.com/BatMANe-Super64/Sheikah-Slate-U/releases/latest) · [Release history](https://github.com/BatMANe-Super64/Sheikah-Slate-U/releases)
 
 ## Features
 
 ### Live Sheikah Slate map
 - Full-screen, live 854×480 GamePad presentation using the game's native terrain and markers.
-- Enhanced 480×270 internal map render target, with a fixed resolution across zoom levels to avoid reallocating during zoom transitions.
+- Native 854×480 internal map render target, with a fixed resolution across zoom levels to avoid render-target reallocations during zoom transitions.
+- Higher-resolution native terrain textures across all four zoom levels, providing clearer landforms, buildings, roads and contour lines without artificial sharpening.
+- Balanced terrain texture sizes from farthest to closest zoom: 200×200, 560×560, 2000×2000 and 2000×2000.
+- Corrected map aspect ratio and improved full-screen GamePad coverage.
+- Stable map presentation during wider zoom transitions, with retained map frames preventing intermittent placeholder flicker.
 - Touch-controlled zoom, interactive landmarks and destination selection.
 - Retains the last outdoor map inside mapless shrines so you always know where you entered.
 - Returns to the live map automatically after leaving interiors or menus.
@@ -24,7 +28,16 @@ Sheikah Slate U transforms the Wii U GamePad into the responsive, interactive pi
 - GamePad map zoom follows the native minimap, with adjacent-level changes and no unwanted jump to the widest view.
 - Touch **+ / −** controls change zoom directly on the GamePad.
 - Native map-marker identities drive location selection, including shrines, towers, villages and stables where supported.
-- Gentle ambient breathing animation inherited from the original native GamePad presentation.
+- Live glowing pins and custom stamps are displayed alongside native landmarks.
+- Configurable GamePad breathing: Off (100% brightness), Soft (75–100%), Reduced (50–100%) or Original, with Off preventing idle fading to black.
+
+### Touchscreen pins and stamps
+- Tap empty terrain on the live GamePad map to open the native full-screen map, automatically navigate to the tapped location and open the pin/stamp selection dialogue.
+- Select pin and stamp types directly with the touchscreen; native controller selection remains available.
+- Tap a supported existing glowing pin to navigate toward its location in the full-screen map for route planning.
+- Placed markers appear on the live map after returning to gameplay.
+- If a fast-travel destination is already selected, tapping empty terrain cancels that selection instead of opening the placement dialogue.
+- Smooth automatic cursor steering and deceleration at all four live-map zoom levels, including improved departure from the player marker and passage around nearby landmark selection points.
 
 ### Touchscreen fast travel
 - Tap an eligible travel destination directly on the GamePad map.
@@ -51,6 +64,7 @@ Sheikah Slate U transforms the Wii U GamePad into the responsive, interactive pi
 - The map opens at its closest zoom level, extending the live map experience.
 - Touch locations to move the native map selection.
 - Touch-based map positioning works through the native map interface, making the full-screen map feel like a continuation of the live Slate map.
+- Improved cursor tracking and smooth deceleration for touchscreen navigation.
 
 ### Dual input — touchscreen and native controls
 - Both the fullscreen world map and inventory support touch interaction **alongside the original physical controls**.
@@ -67,6 +81,7 @@ Sheikah Slate U transforms the Wii U GamePad into the responsive, interactive pi
 ### Cinematic loading and scene transitions
 - **Mirrored loading screens on the GamePad**, including initial save loading and fast travel, during supported native loading sequences.
 - Loading presentation transitions back to the live map as gameplay resumes, rather than leaving the TV mirror on the GamePad.
+- Eliminated marker-layer flickering when returning from the full-screen map or inventory.
 - Shrine entry and exit preserve navigation context with the last outdoor map when no live interior map is available.
 - The original “Touch here to play on the GamePad” screen is replaced by the Slate experience when the plugin is active.
 - Native touchscreen switching to GamePad-only gameplay is suppressed, while touchscreen map and inventory interaction remain available.
@@ -74,7 +89,7 @@ Sheikah Slate U transforms the Wii U GamePad into the responsive, interactive pi
 ### Sheikah Sensor
 - Blue map pulses respond to the native sensor activity with timing tuned on real hardware to the audible sensor beeps.
 - The pulse rate adapts to the sensor's activity, helping the player narrow down tracked targets.
-- When detection stops, the Slate returns to its ordinary dark breathing animation.
+- When detection stops, the Slate returns to its configured GamePad brightness and breathing setting.
 
 ### Sheikah Effects — Rune feedback
 | Rune | GamePad response |
@@ -97,8 +112,8 @@ Enjoy a less cluttered TV while keeping the live interactive map on the GamePad.
 ### Aroma integration
 - Enable or disable Sheikah Slate U exclusively through the Aroma plugin configuration menu.
 - Automatic activation at title launch once enabled, including supported early loading transitions.
-- Persistent enable and Slate Pro HUD preferences across launches.
-- Initial “Sheikah Slate U : active” notification; diagnostic recording and SD trace writers are removed.
+- Persistent enable, Slate Pro HUD and GamePad breathing preferences across launches.
+- Initial “Sheikah Slate U : active” notification; temporary test options, diagnostic recording, SD trace writers and diagnostic filesystem hooks are removed.
 
 ## Installation
 
@@ -109,7 +124,7 @@ Enjoy a less cluttered TV while keeping the live interactive map on the GamePad.
 5. Start Aroma, open its plugin configuration menu (**L + Down + Minus** on the GamePad), and enable **Sheikah Slate U**.
 6. Launch Breath of the Wild. An activation notification confirms the plugin is enabled.
 
-The plugin is disabled on first use and remembers your enabled and Pro HUD preferences across sessions.
+The plugin is disabled on first use and remembers your enabled, Pro HUD and GamePad breathing preferences across sessions.
 
 ## Controls
 
@@ -118,7 +133,10 @@ The plugin is disabled on first use and remembers your enabled and Pro HUD prefe
 | Touch **+ / −** on the live GamePad map | Zoom in / out |
 | Tap an eligible destination | Select a fast-travel destination |
 | **A / B** | Confirm / cancel selected travel |
-| Tap empty map terrain | Clear the current map selection |
+| Tap empty map terrain (travel selected) | Cancel the travel selection |
+| Tap empty map terrain (no travel selection) | Open the full-screen map at the tapped location and select a pin or stamp |
+| Tap a supported glowing pin | Navigate to its location in the full-screen map |
+| Tap a pin or stamp type | Select it in the native placement dialogue |
 | Physical **−** | Open interactive fullscreen world map |
 | Physical **+** | Open touchscreen inventory |
 | Tap supported equipment | Equip the selected item |
@@ -133,14 +151,15 @@ Sheikah Slate U builds on the game's existing native UI and rendering pipeline. 
 - No separate full-map rendering pass.
 - No GPU readback or continuous framebuffer-to-CPU texture conversion.
 - No continuous marker enumeration for touch selection.
-- Fixed enhanced map target with native cache handoff reuse where possible.
+- Fixed native 854×480 map target with native cache handoff reuse where possible.
+- Higher-detail terrain selected from existing game texture families through the native resource-selection path; no custom map assets or separate terrain renderer.
 - Native equipment and travel validation, rather than direct save-data or inventory modifications.
 - No diagnostic SD log output or trace-recording shortcuts in the release build.
 - Reuses native menu and loading scan presentation with existing game-owned input handling.
 - Fixed map resolution avoids reallocations and render-target changes during ordinary zooming.
 - Real-hardware testing reported no noticeable gameplay slowdown in normal live-map use.
 
-The enhanced map target has a higher raster workload than the original 192×192 map, and zoom-control artwork uses a small amount of existing-pipeline drawing. The aim is a smooth, low-overhead experience, not a claim that all rendering is free.
+The native GamePad-resolution map target has a higher raster workload than the original 192×192 map, and higher-resolution terrain textures may increase resource usage. Zoom-control artwork uses a small amount of existing-pipeline drawing. The aim is a smooth, low-overhead experience, not a claim that all rendering is free.
 
 ## Compatibility
 
@@ -150,6 +169,9 @@ The enhanced map target has a higher raster workload than the original 192×192 
 - One-tap equipment currently verifies the native English Equip option. Other languages are not guaranteed.
 - **v0.1.22 regression testing: PASS on real Wii U hardware.** All implemented features passed the final hardware test.
 - v0.1.23 removes the temporary in-game activation shortcut; the saved Aroma setting exclusively controls activation.
+- v0.1.25 resolves a critical NPC dialogue bug, restoring D-pad choice navigation and A confirmation.
+- v0.1.84 hardware testing confirmed smooth automatic cursor navigation at all four live-map zoom levels and improved terrain quality with no noticeable gameplay slowdown.
+- v0.1.86 removes temporary diagnostic and logging features from the release configuration.
 
 This is a standalone plugin; Quick Resolution is not required. The two plugins can complement each other.
 
