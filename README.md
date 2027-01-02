@@ -2,6 +2,8 @@
 
 **Dual-Screen Experience for Breath of the Wild.**
 
+https://github.com/user-attachments/assets/2abfff04-d952-4f27-a74d-7b8107578991
+
 *An unofficial Wii U Aroma plugin by Super64.*
 
 With Hyrule on the TV, the GamePad becomes Sheikah Slate.
