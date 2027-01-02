@@ -11,10 +11,6 @@ Sheikah Slate U transforms the Wii U GamePad into the responsive, interactive pi
 
 [Download Sheikah Slate U — latest release](https://github.com/BatMANe-Super64/Sheikah-Slate-U/releases/latest) · [Release history](https://github.com/BatMANe-Super64/Sheikah-Slate-U/releases)
 
-[![Support Super64 on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/super64)
-
-If you enjoy Sheikah Slate U and would like to support its continued development, donations are always appreciated and entirely optional.
-
 ## Features
 
 ### Live Sheikah Slate map
